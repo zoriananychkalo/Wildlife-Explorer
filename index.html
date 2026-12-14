@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wildlife Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Wildlife Explorer</h1>
+    <p>Search a species and a place to see recent sightings and the most recorded species.</p>
+  </header>
+
+  <main>
+    <!-- Search bar: two criteria (species + place), each with live suggestions -->
+    <form id="search-form" class="search-bar" autocomplete="off">
+      <div class="field">
+        <label for="species-input">Species</label>
+        <input id="species-input" type="text" placeholder="e.g. red fox">
+        <ul id="species-suggestions" class="suggestions" hidden></ul>
+      </div>
+
+      <div class="field">
+        <label for="place-input">Place</label>
+        <input id="place-input" type="text" placeholder="e.g. Ireland">
+        <ul id="place-suggestions" class="suggestions" hidden></ul>
+      </div>
+
+      <div class="field small">
+        <label for="group-select">Group</label>
+        <select id="group-select">
+          <option value="">All groups</option>
+          <option value="Aves">Birds</option>
+          <option value="Mammalia">Mammals</option>
+          <option value="Plantae">Plants</option>
+          <option value="Insecta">Insects</option>
+          <option value="Reptilia">Reptiles</option>
+          <option value="Amphibia">Amphibians</option>
+          <option value="Fungi">Fungi</option>
+        </select>
+      </div>
+
+      <button type="submit">Search</button>
+    </form>
+
+    <p id="status" class="status" role="status">Pick a species and/or a place, then press Search.</p>
+
+    <div class="columns">
+      <section>
+        <h2>Sightings <small>(observations)</small></h2>
+        <div id="sightings" class="list"></div>
+        <button id="load-more" type="button" hidden>Load more</button>
+      </section>
+
+      <section>
+        <h2>Species counts <small>(most observed)</small></h2>
+        <div id="species-counts" class="list"></div>
+        <button id="load-more-species" type="button" hidden>Show more species</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
